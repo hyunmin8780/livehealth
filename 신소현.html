@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>liveHEALTH</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- 내부 CSS -->
+  <style>
+    body {
+      font-family: 'Pretendard', sans-serif;
+      background-color: #f2f2f2;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .container {
+      background: white;
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input {
+      width: 80%;
+      padding: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 20px;
+      text-align: left;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>청주대성고등학교 급식 분석기</h1>
+    <input type="text" id="foodInput" placeholder="예: 흰쌀밥, 돈까스, 김치" />
+    <button onclick="analyzeMeal()">분석하기</button>
+
+    <div id="result"></div>
+  </div>
+
+  <!-- 내부 JS -->
+  <script>
+    const foodData = {
+      "흰쌀밥": { calories: 300, gi: 80 },
+      "돈까스": { calories: 450, gi: 65 },
+      "김치": { calories: 30, gi: 15 },
+      "된장국": { calories: 50, gi: 20 },
+      "계란후라이": { calories: 120, gi: 0 },
+      "불고기": { calories: 350, gi: 45 },
+      "비빔밥": { calories: 500, gi: 65 },
+      "라면": { calories: 500, gi: 73 }
+      // 필요시 더 추가 가능
+    };
+
+    function analyzeMeal() {
+      const input = document.getElementById("foodInput").value;
+      const foods = input.split(",").map(f => f.trim());
+      let totalCalories = 0;
+      let totalGI = 0;
+      let countGI = 0;
+
+      let output = "<h3>분석 결과</h3><ul>";
+
+      foods.forEach(food => {
+        const data = foodData[food];
+        if (data) {
+          totalCalories += data.calories;
+          totalGI += data.gi;
+          countGI++;
+          output += `<li><b>${food}</b>: ${data.calories}kcal, GI ${data.gi}</li>`;
+        } else {
+          output += `<li><b>${food}</b>: 정보 없음</li>`;
+        }
+      });
+
+      output += "</ul>";
+      output += `<p><strong>총 칼로리:</strong> ${totalCalories}kcal</p>`;
+      output += `<p><strong>평균 GI:</strong> ${countGI > 0 ? (totalGI / countGI).toFixed(1) : "N/A"}</p>`;
+
+      document.getElementById("result").innerHTML = output;
+    }
+  </script>
+</body>
+</html>
+vs
